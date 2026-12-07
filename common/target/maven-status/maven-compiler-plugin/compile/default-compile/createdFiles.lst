@@ -1,0 +1,6 @@
+ma\enset\common\events\BeneficiaryCreatedEvent.class
+ma\enset\common\commands\CreateBeneficiaryCommand.class
+ma\enset\common\enums\PersonType.class
+ma\enset\common\queries\GetAllBeneficiariesQuery.class
+ma\enset\common\dto\CreateBeneficiaryRequest.class
+ma\enset\common\queries\GetBeneficiaryByIdQuery.class
