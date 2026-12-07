@@ -25,7 +25,7 @@ export class BankingComponent implements OnInit {
     firstName: '',
     lastName: '',
     rib: '',
-    personType: 'PHYSICAL'
+    type: 'PHYSICAL'
   };
 
   transfer = {
@@ -80,10 +80,7 @@ export class BankingComponent implements OnInit {
     this.error.set('');
     this.success.set('');
 
-    const body = {
-      ...this.transfer,
-      date: new Date().toISOString()
-    };
+    const body = { ...this.transfer };
 
     this.http.post(this.api + '/transfers', body).subscribe({
       next: () => {
@@ -100,7 +97,7 @@ export class BankingComponent implements OnInit {
 
     this.http.patch(
       this.api + '/transfers/' + id + '/status',
-      { status, newStatus: status }
+      { status }
     ).subscribe({
       next: () => {
         this.success.set('Transfer status updated');

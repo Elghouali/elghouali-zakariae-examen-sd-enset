@@ -24,3 +24,14 @@ hs_err_pid*
 replay_pid*
 
 *.log
+
+# Build outputs and local settings
+**/target/
+.idea/
+*.iml
+**/node_modules/
+**/dist/
+**/.angular/
+.env
+.env.*
+!.env.example

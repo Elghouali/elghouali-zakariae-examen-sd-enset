@@ -1,0 +1,141 @@
+x-backend: &backend
+  image: enset-banking-backend:1.0
+  pull_policy: never
+  restart: on-failure
+
+services:
+  axonserver:
+    image: axoniq/axonserver:2024.2.0
+    hostname: axonserver
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_HOSTNAME: axonserver
+    ports:
+      - "127.0.0.1:8025:8024"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+
+  discovery-service:
+    <<: *backend
+    build:
+      context: .
+    command: ["/app/discovery.jar"]
+    ports:
+      - "127.0.0.1:8762:8761"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8761/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  config-service:
+    <<: *backend
+    command:
+      - /app/config.jar
+      - --eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka/
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8888/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  beneficiary-service:
+    <<: *backend
+    command:
+      - /app/beneficiary.jar
+      - --spring.config.import=configserver:http://config-service:8888
+      - --eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka/
+      - --axon.axonserver.servers=axonserver:8124
+      - --spring.h2.console.enabled=false
+    depends_on:
+      axonserver:
+        condition: service_started
+      config-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  transfer-service:
+    <<: *backend
+    command:
+      - /app/transfer.jar
+      - --spring.config.import=configserver:http://config-service:8888
+      - --eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka/
+      - --axon.axonserver.servers=axonserver:8124
+      - --spring.h2.console.enabled=false
+    depends_on:
+      axonserver:
+        condition: service_started
+      config-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  chat-bot-service:
+    <<: *backend
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY}
+    command:
+      - /app/chatbot.jar
+      - --spring.config.import=configserver:http://config-service:8888
+      - --eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka/
+      - --spring.ai.mcp.client.sse.connections.beneficiary.url=http://beneficiary-service:8081
+      - --spring.ai.mcp.client.sse.connections.transfer.url=http://transfer-service:8082
+    depends_on:
+      beneficiary-service:
+        condition: service_healthy
+      transfer-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8083/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  gateway-service:
+    <<: *backend
+    command:
+      - /app/gateway.jar
+      - --spring.config.import=configserver:http://config-service:8888
+      - --eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka/
+    ports:
+      - "127.0.0.1:8088:8080"
+    depends_on:
+      config-service:
+        condition: service_healthy
+      chat-bot-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  frontend:
+    build: ./banking-frontend
+    image: enset-banking-frontend:1.0
+    pull_policy: never
+    ports:
+      - "127.0.0.1:4201:80"
+    depends_on:
+      gateway-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  axon-data:
+  axon-events:

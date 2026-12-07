@@ -1,0 +1,12 @@
+.git
+.idea
+**/target
+**/node_modules
+**/dist
+**/.angular
+**/*.log
+.env
+.env.*
+banking-frontend
+docs
+.github

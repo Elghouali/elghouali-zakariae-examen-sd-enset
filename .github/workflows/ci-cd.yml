@@ -1,0 +1,35 @@
+name: Banking CI-CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENAI_API_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose
+        run: docker compose config --quiet
+      - name: Build backend (including Maven tests) and frontend
+        run: docker compose build discovery-service frontend
+      - name: Deploy integration environment
+        run: docker compose up -d --no-build --wait --wait-timeout 360
+      - name: Run end-to-end smoke tests
+        run: python3 scripts/smoke_test.py
+      - name: Diagnostics
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --tail=80
+      - name: Cleanup ephemeral CI environment
+        if: always()
+        run: docker compose down -v
