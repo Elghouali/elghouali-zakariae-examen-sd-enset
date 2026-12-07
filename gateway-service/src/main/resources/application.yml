@@ -6,7 +6,7 @@ spring:
     name: gateway-service
 
   config:
-    import: "configserver:http://localhost:8888"
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
 
   main:
     web-application-type: reactive
