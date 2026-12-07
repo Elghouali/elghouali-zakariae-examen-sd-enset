@@ -1,0 +1,43 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: chat-bot-service
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2:latest
+          temperature: 0.1
+          num-ctx: 4096
+
+    mcp:
+      client:
+        enabled: true
+        name: banking-mcp-client
+        version: 1.0.0
+        type: SYNC
+        initialized: true
+        request-timeout: 60s
+
+        toolcallback:
+          enabled: true
+
+        sse:
+          connections:
+            beneficiary:
+              url: http://localhost:8081
+              sse-endpoint: /sse
+
+            transfer:
+              url: http://localhost:8082
+              sse-endpoint: /sse
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

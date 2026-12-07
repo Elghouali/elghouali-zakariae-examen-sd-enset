@@ -3,6 +3,8 @@ ma\enset\beneficiaryservice\commands\aggregates\BeneficiaryAggregate.class
 ma\enset\beneficiaryservice\queries\dto\BeneficiaryListResponse.class
 ma\enset\beneficiaryservice\queries\repositories\BeneficiaryRepository.class
 ma\enset\beneficiaryservice\BeneficiaryServiceApplication.class
+ma\enset\beneficiaryservice\mcp\BeneficiaryMcpConfig.class
+ma\enset\beneficiaryservice\mcp\BeneficiaryMcpTools.class
 ma\enset\beneficiaryservice\queries\controllers\BeneficiaryQueryController.class
 ma\enset\beneficiaryservice\queries\entities\Beneficiary.class
 ma\enset\beneficiaryservice\queries\handlers\BeneficiaryEventHandler.class

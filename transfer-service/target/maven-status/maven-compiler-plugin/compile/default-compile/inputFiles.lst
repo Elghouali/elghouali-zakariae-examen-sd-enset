@@ -1,5 +1,7 @@
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\commands\aggregates\TransferAggregate.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\commands\controllers\TransferCommandController.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\mcp\TransferMcpConfig.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\mcp\TransferMcpTools.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\queries\controllers\TransferQueryController.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\queries\dto\TransferListResponse.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\transfer-service\src\main\java\ma\enset\transferservice\queries\entities\Transfer.java
