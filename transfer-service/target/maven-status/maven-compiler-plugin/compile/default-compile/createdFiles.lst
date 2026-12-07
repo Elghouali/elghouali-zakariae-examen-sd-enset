@@ -1,0 +1,8 @@
+ma\enset\transferservice\commands\aggregates\TransferAggregate.class
+ma\enset\transferservice\commands\controllers\TransferCommandController.class
+ma\enset\transferservice\queries\entities\Transfer.class
+ma\enset\transferservice\queries\repositories\TransferRepository.class
+ma\enset\transferservice\TransferServiceApplication.class
+ma\enset\transferservice\queries\dto\TransferListResponse.class
+ma\enset\transferservice\queries\handlers\TransferEventHandler.class
+ma\enset\transferservice\queries\controllers\TransferQueryController.class

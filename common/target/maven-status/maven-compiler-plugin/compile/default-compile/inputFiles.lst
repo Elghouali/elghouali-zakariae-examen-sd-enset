@@ -1,6 +1,16 @@
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\commands\CreateBeneficiaryCommand.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\commands\CreateTransferCommand.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\commands\UpdateTransferStatusCommand.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\dto\CreateBeneficiaryRequest.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\dto\CreateTransferRequest.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\dto\UpdateTransferStatusRequest.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\enums\PersonType.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\enums\TransferStatus.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\enums\TransferType.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\events\BeneficiaryCreatedEvent.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\events\TransferCreatedEvent.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\events\TransferStatusUpdatedEvent.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\queries\GetAllBeneficiariesQuery.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\queries\GetAllTransfersQuery.java
 C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\queries\GetBeneficiaryByIdQuery.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\common\src\main\java\ma\enset\common\queries\GetTransferByIdQuery.java
