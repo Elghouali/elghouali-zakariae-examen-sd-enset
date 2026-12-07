@@ -6,13 +6,12 @@ spring:
     name: chat-bot-service
 
   ai:
-    ollama:
-      base-url: http://localhost:11434
+    openai:
+      api-key: ${OPENAI_API_KEY}
       chat:
         options:
-          model: llama3.2:latest
+          model: gpt-4o-mini
           temperature: 0.1
-          num-ctx: 4096
 
     mcp:
       client:
