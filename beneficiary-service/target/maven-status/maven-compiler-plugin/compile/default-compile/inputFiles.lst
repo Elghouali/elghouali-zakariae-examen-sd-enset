@@ -1,0 +1,8 @@
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\BeneficiaryServiceApplication.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\commands\aggregates\BeneficiaryAggregate.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\commands\controllers\BeneficiaryCommandController.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\queries\controllers\BeneficiaryQueryController.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\queries\dto\BeneficiaryListResponse.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\queries\entities\Beneficiary.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\queries\handlers\BeneficiaryEventHandler.java
+C:\Users\Administrator\Desktop\elghouali-zakariae-examen-sd-enset\beneficiary-service\src\main\java\ma\enset\beneficiaryservice\queries\repositories\BeneficiaryRepository.java
