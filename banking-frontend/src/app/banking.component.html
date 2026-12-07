@@ -1,0 +1,173 @@
+<header>
+  <div class="brand">ENSET <span>BANKING</span></div>
+  <small>Distributed Agentic Banking System</small>
+</header>
+
+<nav>
+  <button [class.active]="page === 'beneficiaries'"
+    (click)="page='beneficiaries'">Beneficiaries</button>
+  <button [class.active]="page === 'transfers'"
+    (click)="page='transfers'">Transfers</button>
+  <button [class.active]="page === 'chat'"
+    (click)="page='chat'">AI Assistant</button>
+</nav>
+
+<main>
+  <div class="stats">
+    <article>
+      <small>Registered beneficiaries</small>
+      <h2>{{ beneficiaries().length }}</h2>
+    </article>
+    <article>
+      <small>Bank transfers</small>
+      <h2>{{ transfers().length }}</h2>
+    </article>
+    <article>
+      <small>AI integration</small>
+      <h2>OpenAI / MCP</h2>
+    </article>
+  </div>
+
+  @if(error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if(success()) {
+    <div class="success">{{ success() }}</div>
+  }
+
+  @if(page === 'beneficiaries') {
+    <section>
+      <h2>New beneficiary</h2>
+      <form (ngSubmit)="addBeneficiary()">
+        <input name="firstName" placeholder="First name"
+          [(ngModel)]="beneficiary.firstName" required>
+        <input name="lastName" placeholder="Last name"
+          [(ngModel)]="beneficiary.lastName" required>
+        <input name="rib" placeholder="RIB - 24 digits"
+          [(ngModel)]="beneficiary.rib" required
+          pattern="[0-9]{24}">
+        <select name="personType"
+          [(ngModel)]="beneficiary.personType">
+          <option value="PHYSICAL">Physical person</option>
+          <option value="LEGAL">Legal person</option>
+        </select>
+        <button type="submit">Add beneficiary</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Registered beneficiaries</h2>
+      <button class="secondary" (click)="refresh()">Refresh</button>
+
+      <table>
+        <thead>
+          <tr><th>Name</th><th>RIB</th><th>Type</th><th>ID</th></tr>
+        </thead>
+        <tbody>
+          @for(b of beneficiaries(); track b.id) {
+            <tr>
+              <td>{{ b.firstName }} {{ b.lastName }}</td>
+              <td>{{ b.rib }}</td>
+              <td>{{ b.personType }}</td>
+              <td class="identifier">{{ b.id }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  @if(page === 'transfers') {
+    <section>
+      <h2>New bank transfer</h2>
+      <form (ngSubmit)="addTransfer()">
+        <select name="beneficiaryId"
+          [(ngModel)]="transfer.beneficiaryId" required>
+          <option value="">Select beneficiary</option>
+          @for(b of beneficiaries(); track b.id) {
+            <option [value]="b.id">
+              {{ b.firstName }} {{ b.lastName }}
+            </option>
+          }
+        </select>
+
+        <input name="sourceRib" placeholder="Source RIB"
+          [(ngModel)]="transfer.sourceRib" required
+          pattern="[0-9]{24}">
+
+        <input type="number" name="amount"
+          [(ngModel)]="transfer.amount"
+          min="100.01" step="0.01" required>
+
+        <input name="description" placeholder="Description"
+          [(ngModel)]="transfer.description">
+
+        <select name="type" [(ngModel)]="transfer.type">
+          <option value="NORMAL">Normal</option>
+          <option value="INSTANT">Instant</option>
+        </select>
+
+        <button type="submit">Create transfer</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Transfer history</h2>
+      <button class="secondary" (click)="refresh()">Refresh</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Amount</th><th>Description</th><th>Type</th>
+            <th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(t of transfers(); track t.id) {
+            <tr>
+              <td>{{ t.amount | number:'1.2-2' }} MAD</td>
+              <td>{{ t.description }}</td>
+              <td>{{ t.type || t.transferType }}</td>
+              <td><span class="status">{{ t.status }}</span></td>
+              <td>
+                @if(t.status === 'PENDING') {
+                  <button (click)="updateStatus(t.id,'EXECUTED')">Execute</button>
+                  <button class="secondary"
+                    (click)="updateStatus(t.id,'CANCELED')">Cancel</button>
+                  <button class="danger"
+                    (click)="updateStatus(t.id,'REJECTED')">Reject</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  @if(page === 'chat') {
+    <section>
+      <h2>Intelligent banking assistant</h2>
+      <p>Powered by OpenAI, Spring AI and MCP.</p>
+      <div class="chat">
+        @for(m of messages(); track $index) {
+          <div class="message" [class.user]="m.role === 'You'">
+            <strong>{{ m.role }}</strong>
+            <p>{{ m.content }}</p>
+          </div>
+        }
+        @if(loading()) {
+          <p>Assistant is processing your request...</p>
+        }
+      </div>
+      <form (ngSubmit)="send()">
+        <input name="message"
+          placeholder="Ask about your beneficiaries or transfers..."
+          [(ngModel)]="message" required>
+        <button [disabled]="loading()" type="submit">Send</button>
+      </form>
+    </section>
+  }
+</main>
+
+<footer>ENSET Mohammedia | Distributed Systems | Banking POC</footer>
